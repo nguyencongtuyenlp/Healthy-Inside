@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Inside - Chuyện ăn uống ở sinh viên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #27ae60;
+            --secondary-orange: #ff9f43;
+            --bg-light: #f9fbf9;
+            --text-dark: #2d3436;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-green), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary-green);
+        }
+
+
+        .timeline-marker {
+            position: absolute;
+            left: -11px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            border: 4px solid white;
+        }
+
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        .nutrition-tag {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+
+        .carb {
+            background: #dfe6e9;
+            color: #636e72;
+        }
+
+
+        .protein {
+            background: #fab1a0;
+            color: #d63031;
+        }
+
+
+        .fat {
+            background: #ffeaa7;
+            color: #fdcb6e;
+        }
+
+
+        .vit {
+            background: #55efc4;
+            color: #00b894;
+        }
+
+
+        .situation-card {
+            border-top: 5px solid var(--secondary-orange);
+        }
+
+
+        .mistake-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- Header & Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold gradient-text">Healthy Inside</h1>
+            <div class="hidden md:flex space-x-6 font-semibold">
+                <a href="#menu" class="hover:text-green-600 transition">Thực đơn</a>
+                <a href="#situations" class="hover:text-green-600 transition">Tình huống</a>
+                <a href="#mistakes" class="hover:text-green-600 transition">Lỗi thường gặp</a>
+            </div>
+            <button class="md:hidden text-green-600 font-bold" onclick="toggleMenu()">Menu</button>
+        </nav>
+    </header>
+
+
+    <!-- Mobile Menu -->
+    <div id="mobile-nav"
+        class="fixed inset-0 bg-white z-40 hidden flex flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <a href="#menu" onclick="toggleMenu()">Thực đơn</a>
+        <a href="#situations" onclick="toggleMenu()">Tình huống</a>
+        <a href="#mistakes" onclick="toggleMenu()">Lỗi thường gặp</a>
+        <button onclick="toggleMenu()" class="text-red-500">Đóng</button>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 text-center bg-white">
+        <div class="container mx-auto max-w-4xl reveal">
+            <span
+                class="inline-block bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
+                Dành cho sinh viên
+            </span>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">Chuyện ăn uống ở sinh viên</h2>
+            <p class="text-lg text-gray-600 mb-10 leading-relaxed">
+                Giúp bạn hiểu cách ăn uống đầy đủ dinh dưỡng, tiết kiệm chi phí và cực kỳ dễ áp dụng trong cuộc sống đại
+                học bận rộn.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#menu"
+                    class="bg-green-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-green-700 transition">Khám
+                    phá ngay</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section 1: Thực đơn mẫu -->
+    <section id="menu" class="py-20 bg-gray-50 px-4">
+        <div class="container mx-auto max-w-5xl">
+            <h3 class="text-3xl font-bold mb-12 text-center reveal">Thực đơn mẫu 1 ngày <span
+                    class="text-green-600">(Ngân sách sinh viên)</span></h3>
+
+
+            <div class="grid md:grid-cols-1 gap-8 relative">
+                <!-- Breakfast -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card">
+                        <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                            <h4 class="text-xl font-bold text-orange-500">BỮA SÁNG <span
+                                    class="text-gray-400 text-sm font-normal">(5–10 phút chuẩn bị)</span></h4>
+                            <span
+                                class="bg-orange-100 text-orange-600 px-3 py-1 rounded text-xs font-bold self-start mt-2 md:mt-0">NHANH
+                                GỌN</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="font-semibold mb-2">Món ăn:</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                    <li>2 lát bánh mì nguyên cám / thường</li>
+                                    <li>1-2 quả trứng (ốp la hoặc luộc)</li>
+                                    <li>1 ly sữa tươi không đường</li>
+                                    <li>1 quả chuối hoặc táo</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-xl">
+                                <p class="font-semibold mb-2">Giải thích dinh dưỡng:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="nutrition-tag carb">Tinh bột: Bánh mì</span>
+                                    <span class="nutrition-tag protein">Đạm: Trứng + Sữa</span>
+                                    <span class="nutrition-tag fat">Béo: Lòng đỏ trứng</span>
+                                    <span class="nutrition-tag vit">Vi chất: Trái cây</span>
+                                </div>
+                                <p class="mt-4 text-sm italic text-green-700">Lợi ích: Giữ no 3–4 tiếng, đủ năng lượng
+                                    học tập buổi sáng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Lunch -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card">
+                        <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                            <h4 class="text-xl font-bold text-green-600">BỮA TRƯA <span
+                                    class="text-gray-400 text-sm font-normal">(Cơm nhà cơ bản)</span></h4>
+                            <span
+                                class="bg-green-100 text-green-600 px-3 py-1 rounded text-xs font-bold self-start mt-2 md:mt-0">BỮA
+                                CHÍNH</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="font-semibold mb-2">Món ăn:</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                    <li>1 bát cơm vừa</li>
+                                    <li>100–150g thịt gà / heo nạc / cá</li>
+                                    <li>1 đĩa rau luộc hoặc xào</li>
+                                    <li>1 chén canh đơn giản</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-xl">
+                                <p class="font-semibold mb-2">Cơ cấu:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="nutrition-tag carb">Tinh bột: Cơm</span>
+                                    <span class="nutrition-tag protein">Đạm: Thịt / Cá</span>
+                                    <span class="nutrition-tag fat">Béo: Dầu ăn</span>
+                                    <span class="nutrition-tag vit">Vi chất: Rau + Canh</span>
+                                </div>
+                                <p class="mt-4 text-sm italic text-green-700">Ghi chú: Bữa chính quan trọng giúp tránh
+                                    ăn quá nhiều vào buổi tối.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Snack -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card">
+                        <h4 class="text-xl font-bold text-blue-500 mb-4">BỮA PHỤ CHIỀU <span
+                                class="text-gray-400 text-sm font-normal">(Nạp năng lượng)</span></h4>
+                        <div class="flex flex-col md:flex-row gap-4 items-center">
+                            <div class="flex-1 text-gray-600">Chọn 1 trong các phương án: Sữa chua + hạt, Chuối + sữa,
+                                hoặc Khoai lang nhỏ.</div>
+                            <div
+                                class="bg-blue-50 p-4 rounded-xl flex-1 text-sm text-blue-700 border-l-4 border-blue-400">
+                                Giúp ổn định đường huyết, tỉnh táo học tập và tránh "đói cồn cào" vào bữa tối.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Dinner -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card">
+                        <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                            <h4 class="text-xl font-bold text-purple-600">BỮA TỐI <span
+                                    class="text-gray-400 text-sm font-normal">(Nhẹ nhàng, đủ chất)</span></h4>
+                            <span
+                                class="bg-purple-100 text-purple-600 px-3 py-1 rounded text-xs font-bold self-start mt-2 md:mt-0">DỄ
+                                TIÊU</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="font-semibold mb-2">Món ăn gợi ý:</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                    <li>1 bát cơm nhỏ / 1 củ khoai</li>
+                                    <li>2 quả trứng / Đậu phụ / Cá</li>
+                                    <li>Rau luộc hoặc Salad</li>
+                                    <li>Trái cây ít ngọt</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-xl">
+                                <p class="font-semibold mb-2">Mục tiêu:</p>
+                                <p class="text-sm text-gray-700 leading-relaxed">
+                                    Đảm bảo dinh dưỡng phục hồi cơ thể nhưng không gây nặng bụng, giúp ngủ ngon hơn.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section 2: Tình huống thực tế -->
+    <section id="situations" class="py-20 bg-white px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h3 class="text-3xl font-bold mb-12 text-center reveal">Ứng dụng thực tế theo tình huống</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Situation 1 -->
+                <div class="situation-card bg-gray-50 p-8 rounded-2xl reveal card">
+                    <div class="text-3xl mb-4">🏃♂️</div>
+                    <h4 class="text-xl font-bold mb-4">Sáng vội - Trễ học</h4>
+                    <p class="text-red-500 font-bold mb-2">❌ Đừng bỏ bữa!</p>
+                    <div class="space-y-4 text-gray-600">
+                        <div class="bg-white p-3 rounded-lg border">
+                            <p class="font-bold text-green-600">Giải pháp 5p:</p>
+                            Bánh mì + Trứng + Sữa <br> hoặc Sữa chua + Yến mạch + Trái cây.
+                        </div>
+                        <p class="text-sm">Đảm bảo đủ: Tinh bột - Đạm - Béo - Vi chất.</p>
+                    </div>
+                </div>
+
+
+                <!-- Situation 2 -->
+                <div class="situation-card bg-gray-50 p-8 rounded-2xl reveal card" style="transition-delay: 100ms;">
+                    <div class="text-3xl mb-4">🍛</div>
+                    <h4 class="text-xl font-bold mb-4">Ăn ở Căn tin</h4>
+                    <p class="text-green-600 font-bold mb-2">✅ Nguyên tắc chọn món:</p>
+                    <div class="space-y-4 text-gray-600">
+                        <ul class="text-sm space-y-1 list-disc list-inside">
+                            <li>Ưu tiên: Cơm -> Thịt/Cá/Trứng -> Thêm rau.</li>
+                            <li>Thứ tự ăn: <strong>Rau -> Thịt -> Tinh bột</strong>.</li>
+                        </ul>
+                        <div class="text-xs bg-orange-100 p-2 rounded text-orange-700">
+                            Lưu ý: Chọn món ít dầu mỡ, hạn chế gia vị đậm, ăn chậm nhai kỹ.
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Situation 3 -->
+                <div class="situation-card bg-gray-50 p-8 rounded-2xl reveal card" style="transition-delay: 200ms;">
+                    <div class="text-3xl mb-4">📚</div>
+                    <h4 class="text-xl font-bold mb-4">Học cả ngày</h4>
+                    <p class="text-blue-600 font-bold mb-2">🔋 Chuẩn bị bữa phụ:</p>
+                    <div class="space-y-4 text-gray-600">
+                        <p class="text-sm italic">Dễ đói giữa buổi dẫn đến ăn vặt không kiểm soát.</p>
+                        <div class="bg-white p-3 rounded-lg border">
+                            <p class="font-bold text-blue-600">Mang theo:</p>
+                            Chuối + Sữa hoặc Các loại hạt + Sữa chua.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section 3: Lỗi thường gặp -->
+    <section id="mistakes" class="py-20 bg-green-50 px-4">
+        <div class="container mx-auto max-w-5xl">
+            <h3 class="text-3xl font-bold mb-4 text-center reveal">3 Lỗi sinh viên thường mắc phải</h3>
+            <p class="text-center text-gray-600 mb-12 reveal italic">Bạn có đang gặp phải tình trạng này?</p>
+
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Mistake 1 -->
+                <div class="mistake-card reveal card">
+                    <div class="bg-red-500 h-2 w-full"></div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">1. Bỏ bữa để giảm cân</h4>
+                        <p class="text-gray-600 text-sm mb-4">Lầm tưởng rằng nhịn ăn sẽ giúp gầy nhanh hơn.</p>
+                        <div class="text-red-600 font-bold text-sm bg-red-50 p-3 rounded-lg">
+                            ⚠️ Kết quả: Dễ ăn bù vào bữa sau và gây tăng cân nhanh hơn.
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Mistake 2 -->
+                <div class="mistake-card reveal card" style="transition-delay: 100ms;">
+                    <div class="bg-red-500 h-2 w-full"></div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">2. Chỉ ăn tinh bột / rau</h4>
+                        <p class="text-gray-600 text-sm mb-4">Ăn mì tôm qua ngày hoặc chỉ ăn rau để "detox".</p>
+                        <div class="text-red-600 font-bold text-sm bg-red-50 p-3 rounded-lg">
+                            ⚠️ Hậu quả: Thiếu đạm/béo khiến cơ thể mệt mỏi, rối loạn cảm giác no-đói.
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Mistake 3 -->
+                <div class="mistake-card reveal card" style="transition-delay: 200ms;">
+                    <div class="bg-red-500 h-2 w-full"></div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">3. Ăn uống thất thường</h4>
+                        <p class="text-gray-600 text-sm mb-4">Mỗi ngày ăn một giờ giấc khác nhau, hay ăn đêm.</p>
+                        <div class="text-red-600 font-bold text-sm bg-red-50 p-3 rounded-lg">
+                            ⚠️ Cảnh báo: Phá vỡ nhịp sinh học, gây hại cho hệ tiêu hóa và tinh thần.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Message Footer -->
+            <div class="mt-16 text-center reveal bg-white p-8 rounded-3xl shadow-lg border-2 border-green-200">
+                <h4 class="text-2xl font-bold text-green-700 mb-4">Thông điệp từ Healthy Inside</h4>
+                <p class="text-lg text-gray-700 italic font-medium">
+                    "Không cần ăn kiêng cực đoan. Chỉ cần ăn đủ – ăn cân đối – ăn đúng giờ."
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Healthy Inside</h2>
+            <p class="text-gray-400 mb-8">Kiến thức dinh dưỡng thực tế cho cộng đồng sinh viên.</p>
+            <div class="w-full h-px bg-gray-800 mb-8"></div>
+            <p class="text-sm text-gray-500">© 2026 Healthy Inside Project. Made with ❤️ by Trần Linh Trang</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('hidden');
+        }
+
+
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+
+        window.addEventListener("scroll", reveal);
+
+
+        // Run reveal once on load to show elements already in view
+        document.addEventListener("DOMContentLoaded", reveal);
+    </script>
+</body>
+
+
+</html>
+
